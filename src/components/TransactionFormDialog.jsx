@@ -10,6 +10,7 @@ import {
 } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { Textarea } from '@/components/ui/textarea'
 import { Label } from '@/components/ui/label'
 import {
   Select,
@@ -131,11 +132,12 @@ export default function TransactionFormDialog({ open, onOpenChange, transaction,
           </div>
           <div className="flex flex-col gap-2">
             <Label htmlFor="txn-description">{t.transactions.transactionDescription}</Label>
-            <Input
+            <Textarea
               id="txn-description"
               placeholder={t.transactions.descriptionPlaceholder}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
+              rows={4}
             />
           </div>
         </form>

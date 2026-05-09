@@ -16,6 +16,10 @@ const en = {
     signOut: 'Sign Out',
     noData: 'No data',
     optional: 'Optional',
+    previous: 'Previous',
+    next: 'Next',
+    pageOf: 'Page {current} of {total}',
+    filters: 'Filters',
   },
 
   // Auth / Login
@@ -111,6 +115,14 @@ const en = {
     updateError: 'Failed to update transaction',
     deleteError: 'Failed to delete transaction',
     loadError: 'Failed to load data',
+    searchPlaceholder: 'Search descriptions...',
+    filterAllTypes: 'All Types',
+    filterIncome: 'Income Only',
+    filterExpense: 'Expense Only',
+    filterAllCategories: 'All Categories',
+    startDate: 'Start Date',
+    endDate: 'End Date',
+    clearFilters: 'Clear Filters',
   },
 
   // Delete Confirm

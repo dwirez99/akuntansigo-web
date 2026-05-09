@@ -16,6 +16,10 @@ const id = {
     signOut: 'Keluar',
     noData: 'Tidak ada data',
     optional: 'Opsional',
+    previous: 'Sebelumnya',
+    next: 'Selanjutnya',
+    pageOf: 'Halaman {current} dari {total}',
+    filters: 'Filter',
   },
 
   // Autentikasi / Login
@@ -111,6 +115,14 @@ const id = {
     updateError: 'Gagal memperbarui transaksi',
     deleteError: 'Gagal menghapus transaksi',
     loadError: 'Gagal memuat data',
+    searchPlaceholder: 'Cari deskripsi...',
+    filterAllTypes: 'Semua Tipe',
+    filterIncome: 'Pemasukan Saja',
+    filterExpense: 'Pengeluaran Saja',
+    filterAllCategories: 'Semua Kategori',
+    startDate: 'Tanggal Mulai',
+    endDate: 'Tanggal Akhir',
+    clearFilters: 'Hapus Filter',
   },
 
   // Konfirmasi Hapus

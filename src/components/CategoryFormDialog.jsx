@@ -10,6 +10,7 @@ import {
 } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { Textarea } from '@/components/ui/textarea'
 import { Label } from '@/components/ui/label'
 
 export default function CategoryFormDialog({ open, onOpenChange, category, onSubmit }) {
@@ -67,11 +68,12 @@ export default function CategoryFormDialog({ open, onOpenChange, category, onSub
           </div>
           <div className="flex flex-col gap-2">
             <Label htmlFor="category-description">{t.categories.categoryDescription}</Label>
-            <Input
+            <Textarea
               id="category-description"
               placeholder={t.categories.descriptionPlaceholder}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
+              rows={4}
             />
           </div>
         </form>
