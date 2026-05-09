@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { useLanguage } from '@/contexts/LanguageContext'
 import {
   Dialog,
   DialogContent,
@@ -15,6 +16,7 @@ export default function CategoryFormDialog({ open, onOpenChange, category, onSub
   const [name, setName] = useState('')
   const [description, setDescription] = useState('')
   const [loading, setLoading] = useState(false)
+  const { t } = useLanguage()
 
   const isEditing = !!category
 
@@ -45,29 +47,29 @@ export default function CategoryFormDialog({ open, onOpenChange, category, onSub
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>{isEditing ? 'Edit Category' : 'New Category'}</DialogTitle>
+          <DialogTitle>
+            {isEditing ? t.categories.editCategory : t.categories.newCategory}
+          </DialogTitle>
           <DialogDescription>
-            {isEditing
-              ? 'Update the category details below.'
-              : 'Fill in the details to create a new category.'}
+            {isEditing ? t.categories.editCategoryDescription : t.categories.newCategoryDescription}
           </DialogDescription>
         </DialogHeader>
         <form id="category-form" onSubmit={handleSubmit} className="flex flex-col gap-4">
           <div className="flex flex-col gap-2">
-            <Label htmlFor="category-name">Name</Label>
+            <Label htmlFor="category-name">{t.categories.name}</Label>
             <Input
               id="category-name"
-              placeholder="e.g. Food & Beverages"
+              placeholder={t.categories.namePlaceholder}
               value={name}
               onChange={(e) => setName(e.target.value)}
               required
             />
           </div>
           <div className="flex flex-col gap-2">
-            <Label htmlFor="category-description">Description</Label>
+            <Label htmlFor="category-description">{t.categories.categoryDescription}</Label>
             <Input
               id="category-description"
-              placeholder="Optional description"
+              placeholder={t.categories.descriptionPlaceholder}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
             />
@@ -75,7 +77,9 @@ export default function CategoryFormDialog({ open, onOpenChange, category, onSub
         </form>
         <DialogFooter>
           <Button type="submit" form="category-form" disabled={loading}>
-            {loading ? (isEditing ? 'Saving...' : 'Creating...') : (isEditing ? 'Save Changes' : 'Create')}
+            {loading
+              ? (isEditing ? t.common.saving : t.common.creating)
+              : (isEditing ? t.common.save : t.common.create)}
           </Button>
         </DialogFooter>
       </DialogContent>

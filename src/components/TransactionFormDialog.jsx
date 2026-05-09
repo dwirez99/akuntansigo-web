@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { useLanguage } from '@/contexts/LanguageContext'
 import {
   Dialog,
   DialogContent,
@@ -26,6 +27,7 @@ export default function TransactionFormDialog({ open, onOpenChange, transaction,
   const [amount, setAmount] = useState('')
   const [description, setDescription] = useState('')
   const [loading, setLoading] = useState(false)
+  const { t } = useLanguage()
 
   const isEditing = !!transaction
 
@@ -68,33 +70,33 @@ export default function TransactionFormDialog({ open, onOpenChange, transaction,
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>{isEditing ? 'Edit Transaction' : 'New Transaction'}</DialogTitle>
+          <DialogTitle>
+            {isEditing ? t.transactions.editTransaction : t.transactions.newTransaction}
+          </DialogTitle>
           <DialogDescription>
-            {isEditing
-              ? 'Update the transaction details below.'
-              : 'Fill in the details to record a new transaction.'}
+            {isEditing ? t.transactions.editTransactionDescription : t.transactions.newTransactionDescription}
           </DialogDescription>
         </DialogHeader>
         <form id="transaction-form" onSubmit={handleSubmit} className="flex flex-col gap-4">
           <div className="flex flex-col gap-2">
-            <Label htmlFor="txn-type">Type</Label>
+            <Label htmlFor="txn-type">{t.transactions.type}</Label>
             <Select value={type} onValueChange={setType} required>
               <SelectTrigger id="txn-type" className="w-full">
-                <SelectValue placeholder="Select type" />
+                <SelectValue placeholder={t.transactions.selectType} />
               </SelectTrigger>
               <SelectContent>
                 <SelectGroup>
-                  <SelectItem value="income">Income</SelectItem>
-                  <SelectItem value="expense">Expense</SelectItem>
+                  <SelectItem value="income">{t.transactions.income}</SelectItem>
+                  <SelectItem value="expense">{t.transactions.expense}</SelectItem>
                 </SelectGroup>
               </SelectContent>
             </Select>
           </div>
           <div className="flex flex-col gap-2">
-            <Label htmlFor="txn-category">Category</Label>
+            <Label htmlFor="txn-category">{t.transactions.category}</Label>
             <Select value={categoryId} onValueChange={setCategoryId} required>
               <SelectTrigger id="txn-category" className="w-full">
-                <SelectValue placeholder="Select category" />
+                <SelectValue placeholder={t.transactions.selectCategory} />
               </SelectTrigger>
               <SelectContent>
                 <SelectGroup>
@@ -106,7 +108,7 @@ export default function TransactionFormDialog({ open, onOpenChange, transaction,
             </Select>
           </div>
           <div className="flex flex-col gap-2">
-            <Label htmlFor="txn-date">Date</Label>
+            <Label htmlFor="txn-date">{t.transactions.date}</Label>
             <Input
               id="txn-date"
               type="date"
@@ -116,22 +118,22 @@ export default function TransactionFormDialog({ open, onOpenChange, transaction,
             />
           </div>
           <div className="flex flex-col gap-2">
-            <Label htmlFor="txn-amount">Amount (Rp)</Label>
+            <Label htmlFor="txn-amount">{t.transactions.amount}</Label>
             <Input
               id="txn-amount"
               type="number"
               min="0"
-              placeholder="e.g. 50000"
+              placeholder={t.transactions.amountPlaceholder}
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
               required
             />
           </div>
           <div className="flex flex-col gap-2">
-            <Label htmlFor="txn-description">Description</Label>
+            <Label htmlFor="txn-description">{t.transactions.transactionDescription}</Label>
             <Input
               id="txn-description"
-              placeholder="Optional note"
+              placeholder={t.transactions.descriptionPlaceholder}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
             />
@@ -139,7 +141,9 @@ export default function TransactionFormDialog({ open, onOpenChange, transaction,
         </form>
         <DialogFooter>
           <Button type="submit" form="transaction-form" disabled={loading}>
-            {loading ? (isEditing ? 'Saving...' : 'Creating...') : (isEditing ? 'Save Changes' : 'Create')}
+            {loading
+              ? (isEditing ? t.common.saving : t.common.creating)
+              : (isEditing ? t.common.save : t.common.create)}
           </Button>
         </DialogFooter>
       </DialogContent>
