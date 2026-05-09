@@ -31,8 +31,8 @@ export default function DashboardLayout() {
     <div className="flex min-h-screen flex-col">
       {/* Top Navigation Bar */}
       <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/60">
-        <div className="mx-auto flex h-14 max-w-5xl items-center gap-4 px-4">
-          <span className="font-heading text-base font-semibold tracking-tight">AkuntansiGo</span>
+        <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-6">
+          <span className="font-heading text-lg font-semibold tracking-tight">AkuntansiGo</span>
           <Separator orientation="vertical" className="h-6" />
           <nav className="flex flex-1 items-center gap-1">
             {navItems.map((item) => (
@@ -51,7 +51,7 @@ export default function DashboardLayout() {
             ))}
           </nav>
           <div className="flex items-center gap-3">
-            <span className="hidden text-sm text-muted-foreground sm:inline-block">
+            <span className="hidden text-base text-muted-foreground sm:inline-block">
               {user?.email}
             </span>
             <LanguageSwitcher />
@@ -64,7 +64,7 @@ export default function DashboardLayout() {
       </header>
 
       {/* Page Content */}
-      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-6">
+      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-8 px-6 py-8">
         <Outlet />
       </main>
     </div>

@@ -13,10 +13,10 @@ export default function OverviewPage() {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h1 className="font-heading text-2xl font-semibold tracking-tight">
+        <h1 className="font-heading text-3xl font-semibold tracking-tight">
           {t.dashboard.welcomeBack}
         </h1>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-base text-muted-foreground">
           {t.dashboard.signedInAs} {user?.email}
         </p>
       </div>
