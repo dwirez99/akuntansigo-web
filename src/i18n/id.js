@@ -77,6 +77,8 @@ const id = {
     updateError: 'Gagal memperbarui kategori',
     deleteError: 'Gagal menghapus kategori',
     loadError: 'Gagal memuat kategori',
+    searchPlaceholder: 'Cari berdasarkan nama atau deskripsi...',
+    clearSearch: 'Hapus pencarian',
   },
 
   // Transaksi

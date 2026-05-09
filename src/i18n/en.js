@@ -77,6 +77,8 @@ const en = {
     updateError: 'Failed to update category',
     deleteError: 'Failed to delete category',
     loadError: 'Failed to load categories',
+    searchPlaceholder: 'Search by name or description...',
+    clearSearch: 'Clear search',
   },
 
   // Transactions

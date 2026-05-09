@@ -1,14 +1,21 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useMemo } from 'react'
 import { toast } from 'sonner'
 import { useLanguage } from '@/contexts/LanguageContext'
-import { PlusIcon, PencilIcon, TrashIcon, MoreHorizontalIcon, TagIcon } from 'lucide-react'
+import {
+  PlusIcon,
+  PencilIcon,
+  TrashIcon,
+  MoreHorizontalIcon,
+  TagIcon,
+  SearchIcon,
+  XIcon,
+} from 'lucide-react'
 import {
   Card,
   CardHeader,
   CardTitle,
   CardDescription,
   CardContent,
-  CardAction,
 } from '@/components/ui/card'
 import {
   Table,
@@ -28,6 +35,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
+import { Input } from '@/components/ui/input'
 import CategoryFormDialog from '@/components/CategoryFormDialog'
 import DeleteConfirmDialog from '@/components/DeleteConfirmDialog'
 import {
@@ -37,6 +45,8 @@ import {
   deleteCategory,
 } from '@/lib/categories'
 
+const ITEMS_PER_PAGE = 8
+
 export default function CategoriesPage() {
   const [categories, setCategories] = useState([])
   const [loading, setLoading] = useState(true)
@@ -45,8 +55,14 @@ export default function CategoriesPage() {
   const [deleteOpen, setDeleteOpen] = useState(false)
   const [deletingCategory, setDeletingCategory] = useState(null)
   const [deleteLoading, setDeleteLoading] = useState(false)
-  const { t, language } = useLanguage()
 
+  // Search state
+  const [searchQuery, setSearchQuery] = useState('')
+
+  // Pagination state
+  const [currentPage, setCurrentPage] = useState(1)
+
+  const { t, language } = useLanguage()
   const dateLocale = language === 'id' ? 'id-ID' : 'en-US'
 
   const fetchCategories = useCallback(async () => {
@@ -64,6 +80,11 @@ export default function CategoriesPage() {
   useEffect(() => {
     fetchCategories()
   }, [fetchCategories])
+
+  // Reset to page 1 whenever search changes
+  useEffect(() => {
+    setCurrentPage(1)
+  }, [searchQuery])
 
   const handleCreate = async (values) => {
     try {
@@ -116,81 +137,171 @@ export default function CategoriesPage() {
     setDeleteOpen(true)
   }
 
+  const clearSearch = () => setSearchQuery('')
+
+  // Filtered list
+  const filteredCategories = useMemo(() => {
+    if (!searchQuery.trim()) return categories
+    const q = searchQuery.toLowerCase()
+    return categories.filter(
+      (cat) =>
+        cat.name.toLowerCase().includes(q) ||
+        (cat.description?.toLowerCase() || '').includes(q)
+    )
+  }, [categories, searchQuery])
+
+  // Pagination
+  const totalPages = Math.max(1, Math.ceil(filteredCategories.length / ITEMS_PER_PAGE))
+  const safePage = Math.min(currentPage, totalPages)
+  const paginatedCategories = useMemo(() => {
+    const startIdx = (safePage - 1) * ITEMS_PER_PAGE
+    return filteredCategories.slice(startIdx, startIdx + ITEMS_PER_PAGE)
+  }, [filteredCategories, safePage])
+
+  const hasActiveSearch = searchQuery.trim() !== ''
+
   return (
     <div className="flex flex-col gap-6">
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <TagIcon data-icon="inline-start" />
-            {t.categories.title}
-          </CardTitle>
-          <CardDescription>{t.categories.description}</CardDescription>
-          <CardAction>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <CardTitle className="flex items-center gap-2">
+                <TagIcon data-icon="inline-start" />
+                {t.categories.title}
+              </CardTitle>
+              <CardDescription>{t.categories.description}</CardDescription>
+            </div>
             <Button onClick={openCreate}>
               <PlusIcon data-icon="inline-start" />
               {t.categories.addCategory}
             </Button>
-          </CardAction>
+          </div>
+
+          {/* Search Bar */}
+          <div className="mt-2 relative max-w-sm">
+            <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <Input
+              placeholder={t.categories.searchPlaceholder}
+              className="pl-9 pr-9"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
+            {hasActiveSearch && (
+              <button
+                onClick={clearSearch}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                aria-label={t.categories.clearSearch}
+              >
+                <XIcon className="h-4 w-4" />
+              </button>
+            )}
+          </div>
         </CardHeader>
+
         <CardContent>
           {loading ? (
             <div className="flex items-center justify-center py-12 text-muted-foreground">
               {t.categories.loadingCategories}
             </div>
-          ) : categories.length === 0 ? (
+          ) : filteredCategories.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-12 text-muted-foreground gap-2">
               <TagIcon className="size-10 opacity-30" />
-              <p>{t.categories.emptyState}</p>
+              <p>
+                {hasActiveSearch
+                  ? t.common.noData
+                  : t.categories.emptyState}
+              </p>
+              {hasActiveSearch && (
+                <Button variant="link" onClick={clearSearch}>
+                  {t.categories.clearSearch}
+                </Button>
+              )}
             </div>
           ) : (
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>{t.categories.name}</TableHead>
-                  <TableHead>{t.categories.categoryDescription}</TableHead>
-                  <TableHead>{t.categories.created}</TableHead>
-                  <TableHead className="w-12" />
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {categories.map((cat) => (
-                  <TableRow key={cat.id}>
-                    <TableCell>
-                      <Badge variant="secondary">{cat.name}</Badge>
-                    </TableCell>
-                    <TableCell className="text-muted-foreground">
-                      {cat.description || '—'}
-                    </TableCell>
-                    <TableCell className="text-muted-foreground">
-                      {new Date(cat.created_at).toLocaleDateString(dateLocale, { day: 'numeric', month: 'short', year: 'numeric' })}
-                    </TableCell>
-                    <TableCell>
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button variant="ghost" size="icon-sm">
-                            <MoreHorizontalIcon />
-                            <span className="sr-only">{t.common.actions}</span>
-                          </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end">
-                          <DropdownMenuGroup>
-                            <DropdownMenuItem onClick={() => openEdit(cat)}>
-                              <PencilIcon data-icon="inline-start" />
-                              {t.common.edit}
-                            </DropdownMenuItem>
-                            <DropdownMenuSeparator />
-                            <DropdownMenuItem variant="destructive" onClick={() => openDelete(cat)}>
-                              <TrashIcon data-icon="inline-start" />
-                              {t.common.delete}
-                            </DropdownMenuItem>
-                          </DropdownMenuGroup>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    </TableCell>
+            <>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>{t.categories.name}</TableHead>
+                    <TableHead>{t.categories.categoryDescription}</TableHead>
+                    <TableHead>{t.categories.created}</TableHead>
+                    <TableHead className="w-12" />
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
+                </TableHeader>
+                <TableBody>
+                  {paginatedCategories.map((cat) => (
+                    <TableRow key={cat.id}>
+                      <TableCell>
+                        <Badge variant="secondary">{cat.name}</Badge>
+                      </TableCell>
+                      <TableCell className="text-muted-foreground max-w-[260px] truncate">
+                        {cat.description || '—'}
+                      </TableCell>
+                      <TableCell className="text-muted-foreground">
+                        {new Date(cat.created_at).toLocaleDateString(dateLocale, {
+                          day: 'numeric',
+                          month: 'short',
+                          year: 'numeric',
+                        })}
+                      </TableCell>
+                      <TableCell>
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button variant="ghost" size="icon-sm">
+                              <MoreHorizontalIcon />
+                              <span className="sr-only">{t.common.actions}</span>
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end">
+                            <DropdownMenuGroup>
+                              <DropdownMenuItem onClick={() => openEdit(cat)}>
+                                <PencilIcon data-icon="inline-start" />
+                                {t.common.edit}
+                              </DropdownMenuItem>
+                              <DropdownMenuSeparator />
+                              <DropdownMenuItem variant="destructive" onClick={() => openDelete(cat)}>
+                                <TrashIcon data-icon="inline-start" />
+                                {t.common.delete}
+                              </DropdownMenuItem>
+                            </DropdownMenuGroup>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+
+              {/* Pagination */}
+              {totalPages > 1 && (
+                <div className="flex items-center justify-between mt-4">
+                  <span className="text-sm text-muted-foreground">
+                    {t.common.pageOf
+                      .replace('{current}', safePage)
+                      .replace('{total}', totalPages)}
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                      disabled={safePage === 1}
+                    >
+                      {t.common.previous}
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+                      disabled={safePage === totalPages}
+                    >
+                      {t.common.next}
+                    </Button>
+                  </div>
+                </div>
+              )}
+            </>
           )}
         </CardContent>
       </Card>
