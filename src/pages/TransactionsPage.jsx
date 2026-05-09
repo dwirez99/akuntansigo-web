@@ -9,6 +9,9 @@ import {
   ArrowUpCircleIcon,
   ArrowDownCircleIcon,
   ReceiptTextIcon,
+  DownloadIcon,
+  FileSpreadsheetIcon,
+  FileTextIcon,
 } from 'lucide-react'
 import {
   Card,
@@ -33,11 +36,13 @@ import {
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuSeparator,
+  DropdownMenuLabel,
 } from '@/components/ui/dropdown-menu'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import TransactionFormDialog from '@/components/TransactionFormDialog'
 import DeleteConfirmDialog from '@/components/DeleteConfirmDialog'
+import ExportPdfDialog from '@/components/ExportPdfDialog'
 import {
   getTransactions,
   createTransaction,
@@ -45,6 +50,7 @@ import {
   deleteTransaction,
 } from '@/lib/transactions'
 import { getCategories } from '@/lib/categories'
+import { exportToExcel } from '@/lib/exportExcel'
 
 function formatCurrency(amount) {
   return new Intl.NumberFormat('id-ID', {
@@ -64,6 +70,7 @@ export default function TransactionsPage() {
   const [deleteOpen, setDeleteOpen] = useState(false)
   const [deletingTransaction, setDeletingTransaction] = useState(null)
   const [deleteLoading, setDeleteLoading] = useState(false)
+  const [pdfDialogOpen, setPdfDialogOpen] = useState(false)
   const { t, language } = useLanguage()
 
   const dateLocale = language === 'id' ? 'id-ID' : 'en-US'
@@ -136,6 +143,15 @@ export default function TransactionsPage() {
     setDeleteOpen(true)
   }
 
+  const handleExportExcel = () => {
+    try {
+      exportToExcel(transactions, t, dateLocale)
+      toast.success(t.export.exportExcel)
+    } catch (err) {
+      toast.error(err.message)
+    }
+  }
+
   // Calculate summary
   const totalIncome = transactions
     .filter((txn) => txn.type === 'income')
@@ -183,10 +199,38 @@ export default function TransactionsPage() {
           </CardTitle>
           <CardDescription>{t.transactions.description}</CardDescription>
           <CardAction>
-            <Button onClick={openCreate} disabled={categories.length === 0}>
-              <PlusIcon data-icon="inline-start" />
-              {t.transactions.addTransaction}
-            </Button>
+            <div className="flex items-center gap-2">
+              {/* Export Dropdown */}
+              {transactions.length > 0 && (
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="outline">
+                      <DownloadIcon data-icon="inline-start" />
+                      {t.export.exportData}
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end">
+                    <DropdownMenuLabel>{t.export.exportData}</DropdownMenuLabel>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuGroup>
+                      <DropdownMenuItem onClick={() => setPdfDialogOpen(true)}>
+                        <FileTextIcon data-icon="inline-start" />
+                        {t.export.exportPdf}
+                      </DropdownMenuItem>
+                      <DropdownMenuItem onClick={handleExportExcel}>
+                        <FileSpreadsheetIcon data-icon="inline-start" />
+                        {t.export.exportExcel}
+                      </DropdownMenuItem>
+                    </DropdownMenuGroup>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              )}
+              {/* Add Transaction */}
+              <Button onClick={openCreate} disabled={categories.length === 0}>
+                <PlusIcon data-icon="inline-start" />
+                {t.transactions.addTransaction}
+              </Button>
+            </div>
           </CardAction>
         </CardHeader>
         <CardContent>
@@ -290,6 +334,12 @@ export default function TransactionsPage() {
         description={t.transactions.deleteDescription}
         onConfirm={handleDelete}
         loading={deleteLoading}
+      />
+
+      <ExportPdfDialog
+        open={pdfDialogOpen}
+        onOpenChange={setPdfDialogOpen}
+        transactions={transactions}
       />
     </div>
   )

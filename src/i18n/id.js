@@ -125,6 +125,30 @@ const id = {
     en: 'English',
     id: 'Bahasa Indonesia',
   },
+
+  // Ekspor
+  export: {
+    exportData: 'Ekspor',
+    exportExcel: 'Ekspor ke Excel',
+    exportPdf: 'Ekspor ke PDF',
+    pdfTitle: 'Ekspor ke PDF',
+    pdfDescription: 'Sesuaikan kop surat dan pratinjau sebelum mengunduh.',
+    letterheadSettings: 'Pengaturan Kop Surat',
+    logo: 'Logo',
+    uploadLogo: 'Unggah Logo',
+    companyName: 'Nama Perusahaan / Organisasi',
+    companyNamePlaceholder: 'cth. PT Akuntansi Gorontalo',
+    address: 'Alamat',
+    addressPlaceholder: 'Jl. Contoh No. 123\nKota, Provinsi',
+    refreshPreview: 'Muat Ulang Pratinjau',
+    preview: 'Pratinjau',
+    generating: 'Membuat pratinjau...',
+    noPreview: 'Pratinjau akan muncul di sini.',
+    downloadPdf: 'Unduh PDF',
+    reportTitle: 'Laporan Transaksi',
+    printedOn: 'Dicetak pada',
+    page: 'Halaman',
+  },
 }
 
 export default id

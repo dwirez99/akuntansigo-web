@@ -125,6 +125,30 @@ const en = {
     en: 'English',
     id: 'Bahasa Indonesia',
   },
+
+  // Export
+  export: {
+    exportData: 'Export',
+    exportExcel: 'Export to Excel',
+    exportPdf: 'Export to PDF',
+    pdfTitle: 'Export to PDF',
+    pdfDescription: 'Customize the letterhead and preview before downloading.',
+    letterheadSettings: 'Letterhead Settings',
+    logo: 'Logo',
+    uploadLogo: 'Upload Logo',
+    companyName: 'Company / Organization Name',
+    companyNamePlaceholder: 'e.g. PT Akuntansi Gorontalo',
+    address: 'Address',
+    addressPlaceholder: 'Jl. Example No. 123\nCity, Province',
+    refreshPreview: 'Refresh Preview',
+    preview: 'Preview',
+    generating: 'Generating preview...',
+    noPreview: 'Preview will appear here.',
+    downloadPdf: 'Download PDF',
+    reportTitle: 'Transaction Report',
+    printedOn: 'Printed on',
+    page: 'Page',
+  },
 }
 
 export default en
