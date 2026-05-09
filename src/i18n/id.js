@@ -50,6 +50,13 @@ const id = {
     transactionsTitle: 'Transaksi',
     transactionsDescription: 'Catat dan lacak semua transaksi keuangan Anda.',
     goToTransactions: 'Ke Transaksi',
+    incomeVsExpense: 'Pemasukan vs Pengeluaran',
+    incomeVsExpenseDesc: 'Perbandingan arus kas bulanan Anda',
+    expensesByCategory: 'Pengeluaran Berdasarkan Kategori',
+    expensesByCategoryDesc: 'Kategori pengeluaran terbesar bulan ini',
+    balanceTrend: 'Tren Saldo',
+    balanceTrendDesc: 'Akumulasi saldo Anda seiring waktu',
+    others: 'Lainnya',
   },
 
   // Kategori

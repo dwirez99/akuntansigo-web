@@ -50,6 +50,13 @@ const en = {
     transactionsTitle: 'Transactions',
     transactionsDescription: 'Record and track all your financial transactions.',
     goToTransactions: 'Go to Transactions',
+    incomeVsExpense: 'Income vs Expenses',
+    incomeVsExpenseDesc: 'Monthly comparison of your cash flow',
+    expensesByCategory: 'Expenses by Category',
+    expensesByCategoryDesc: 'Top spending categories this month',
+    balanceTrend: 'Balance Trend',
+    balanceTrendDesc: 'Your accumulated balance over time',
+    others: 'Others',
   },
 
   // Categories
