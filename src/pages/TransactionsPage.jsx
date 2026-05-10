@@ -243,14 +243,16 @@ export default function TransactionsPage() {
     .filter((txn) => txn.type === 'expense')
     .reduce((sum, txn) => sum + txn.amount, 0)
 
+  const hasActiveFilters = searchQuery || filterType !== 'all' || filterCategory !== 'all' || startDate || endDate
+
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-4 sm:gap-6">
       {/* Summary Cards */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 sm:gap-4 sm:grid-cols-3">
         <Card size="sm">
           <CardHeader>
             <CardDescription>{t.transactions.totalIncome}</CardDescription>
-            <CardTitle className="text-lg text-emerald-600 dark:text-emerald-400">
+            <CardTitle className="text-base sm:text-lg text-emerald-600 dark:text-emerald-400">
               {formatCurrency(totalIncome)}
             </CardTitle>
           </CardHeader>
@@ -258,7 +260,7 @@ export default function TransactionsPage() {
         <Card size="sm">
           <CardHeader>
             <CardDescription>{t.transactions.totalExpense}</CardDescription>
-            <CardTitle className="text-lg text-red-600 dark:text-red-400">
+            <CardTitle className="text-base sm:text-lg text-red-600 dark:text-red-400">
               {formatCurrency(totalExpense)}
             </CardTitle>
           </CardHeader>
@@ -266,7 +268,7 @@ export default function TransactionsPage() {
         <Card size="sm">
           <CardHeader>
             <CardDescription>{t.transactions.balance}</CardDescription>
-            <CardTitle className="text-lg">
+            <CardTitle className="text-base sm:text-lg">
               {formatCurrency(totalIncome - totalExpense)}
             </CardTitle>
           </CardHeader>
@@ -276,17 +278,18 @@ export default function TransactionsPage() {
       {/* Transactions List */}
       <Card>
         <CardHeader>
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
             <div>
               <CardTitle className="flex items-center gap-2">
                 <ReceiptTextIcon data-icon="inline-start" />
                 {t.transactions.title}
               </CardTitle>
-              <CardDescription>{t.transactions.description}</CardDescription>
+              <CardDescription className="hidden sm:block">{t.transactions.description}</CardDescription>
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <Button 
                 variant="outline" 
+                size="sm"
                 onClick={() => setShowFilters(!showFilters)}
                 className={showFilters ? 'bg-secondary' : ''}
               >
@@ -296,9 +299,9 @@ export default function TransactionsPage() {
               {transactions.length > 0 && (
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <Button variant="outline">
+                    <Button variant="outline" size="sm">
                       <DownloadIcon data-icon="inline-start" />
-                      {t.export.exportData}
+                      <span className="hidden xs:inline">{t.export.exportData}</span>
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
@@ -317,16 +320,17 @@ export default function TransactionsPage() {
                   </DropdownMenuContent>
                 </DropdownMenu>
               )}
-              <Button onClick={openCreate} disabled={categories.length === 0}>
+              <Button size="sm" onClick={openCreate} disabled={categories.length === 0}>
                 <PlusIcon data-icon="inline-start" />
-                {t.transactions.addTransaction}
+                <span className="hidden xs:inline">{t.transactions.addTransaction}</span>
+                <span className="xs:hidden">{t.common.create}</span>
               </Button>
             </div>
           </div>
 
           {/* Filters Bar */}
           {showFilters && (
-            <div className="mt-4 flex flex-col gap-4 rounded-lg bg-muted/50 p-4 sm:flex-row sm:items-end">
+            <div className="mt-3 sm:mt-4 flex flex-col gap-3 sm:gap-4 rounded-lg bg-muted/50 p-3 sm:p-4 sm:flex-row sm:items-end">
               <div className="flex-1">
                 <div className="relative">
                   <SearchIcon className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
@@ -338,9 +342,9 @@ export default function TransactionsPage() {
                   />
                 </div>
               </div>
-              <div className="w-full sm:w-[150px]">
+              <div className="grid grid-cols-2 gap-2 sm:flex sm:gap-2">
                 <Select value={filterType} onValueChange={setFilterType}>
-                  <SelectTrigger>
+                  <SelectTrigger className="w-full sm:w-[150px]">
                     <SelectValue placeholder={t.transactions.type} />
                   </SelectTrigger>
                   <SelectContent>
@@ -349,10 +353,8 @@ export default function TransactionsPage() {
                     <SelectItem value="expense">{t.transactions.filterExpense}</SelectItem>
                   </SelectContent>
                 </Select>
-              </div>
-              <div className="w-full sm:w-[180px]">
                 <Select value={filterCategory} onValueChange={setFilterCategory}>
-                  <SelectTrigger>
+                  <SelectTrigger className="w-full sm:w-[180px]">
                     <SelectValue placeholder={t.transactions.category} />
                   </SelectTrigger>
                   <SelectContent>
@@ -363,7 +365,7 @@ export default function TransactionsPage() {
                   </SelectContent>
                 </Select>
               </div>
-              <div className="flex gap-2 w-full sm:w-auto">
+              <div className="grid grid-cols-2 gap-2 sm:flex sm:gap-2 sm:w-auto">
                 <Input
                   type="date"
                   className="w-full sm:w-[140px]"
@@ -379,7 +381,7 @@ export default function TransactionsPage() {
                   onChange={(e) => setEndDate(e.target.value)}
                 />
               </div>
-              {(searchQuery || filterType !== 'all' || filterCategory !== 'all' || startDate || endDate) && (
+              {hasActiveFilters && (
                 <Button variant="ghost" size="icon" onClick={clearFilters} title={t.transactions.clearFilters}>
                   <XIcon />
                 </Button>
@@ -401,86 +403,149 @@ export default function TransactionsPage() {
             <div className="flex flex-col items-center justify-center py-12 text-muted-foreground gap-2">
               <ReceiptTextIcon className="size-10 opacity-30" />
               <p>{t.transactions.emptyState}</p>
-              {(searchQuery || filterType !== 'all' || filterCategory !== 'all' || startDate || endDate) && (
+              {hasActiveFilters && (
                 <Button variant="link" onClick={clearFilters}>{t.transactions.clearFilters}</Button>
               )}
             </div>
           ) : (
             <>
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>{t.transactions.date}</TableHead>
-                    <TableHead>{t.transactions.type}</TableHead>
-                    <TableHead>{t.transactions.category}</TableHead>
-                    <TableHead>{t.transactions.transactionDescription}</TableHead>
-                    <TableHead className="text-right">{t.transactions.amount}</TableHead>
-                    <TableHead className="w-12" />
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {paginatedTransactions.map((txn) => (
-                    <TableRow key={txn.id}>
-                      <TableCell>
-                        {new Date(txn.date).toLocaleDateString(dateLocale, { day: 'numeric', month: 'short', year: 'numeric' })}
-                      </TableCell>
-                      <TableCell>
-                        {txn.type === 'income' ? (
-                          <Badge variant="secondary" className="gap-1 text-emerald-700 dark:text-emerald-400">
-                            <ArrowUpCircleIcon data-icon="inline-start" />
-                            {t.transactions.income}
-                          </Badge>
-                        ) : (
-                          <Badge variant="secondary" className="gap-1 text-red-700 dark:text-red-400">
-                            <ArrowDownCircleIcon data-icon="inline-start" />
-                            {t.transactions.expense}
-                          </Badge>
-                        )}
-                      </TableCell>
-                      <TableCell>
-                        <Badge variant="outline">{txn.categories?.name || '—'}</Badge>
-                      </TableCell>
-                      <TableCell className="text-muted-foreground max-w-[200px] truncate">
-                        {txn.description || '—'}
-                      </TableCell>
-                      <TableCell className="text-right font-medium">
-                        {formatCurrency(txn.amount)}
-                      </TableCell>
-                      <TableCell>
-                        <DropdownMenu>
-                          <DropdownMenuTrigger asChild>
-                            <Button variant="ghost" size="icon-sm">
-                              <MoreHorizontalIcon />
-                              <span className="sr-only">{t.common.actions}</span>
-                            </Button>
-                          </DropdownMenuTrigger>
-                          <DropdownMenuContent align="end">
-                            <DropdownMenuGroup>
-                              <DropdownMenuItem onClick={() => openEdit(txn)}>
-                                <PencilIcon data-icon="inline-start" />
-                                {t.common.edit}
-                              </DropdownMenuItem>
-                              <DropdownMenuSeparator />
-                              <DropdownMenuItem variant="destructive" onClick={() => openDelete(txn)}>
-                                <TrashIcon data-icon="inline-start" />
-                                {t.common.delete}
-                              </DropdownMenuItem>
-                            </DropdownMenuGroup>
-                          </DropdownMenuContent>
-                        </DropdownMenu>
-                      </TableCell>
+              {/* Desktop Table - hidden on mobile */}
+              <div className="hidden md:block">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>{t.transactions.date}</TableHead>
+                      <TableHead>{t.transactions.type}</TableHead>
+                      <TableHead>{t.transactions.category}</TableHead>
+                      <TableHead>{t.transactions.transactionDescription}</TableHead>
+                      <TableHead className="text-right">{t.transactions.amount}</TableHead>
+                      <TableHead className="w-12" />
                     </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
+                  </TableHeader>
+                  <TableBody>
+                    {paginatedTransactions.map((txn) => (
+                      <TableRow key={txn.id}>
+                        <TableCell>
+                          {new Date(txn.date).toLocaleDateString(dateLocale, { day: 'numeric', month: 'short', year: 'numeric' })}
+                        </TableCell>
+                        <TableCell>
+                          {txn.type === 'income' ? (
+                            <Badge variant="secondary" className="gap-1 text-emerald-700 dark:text-emerald-400">
+                              <ArrowUpCircleIcon data-icon="inline-start" />
+                              {t.transactions.income}
+                            </Badge>
+                          ) : (
+                            <Badge variant="secondary" className="gap-1 text-red-700 dark:text-red-400">
+                              <ArrowDownCircleIcon data-icon="inline-start" />
+                              {t.transactions.expense}
+                            </Badge>
+                          )}
+                        </TableCell>
+                        <TableCell>
+                          <Badge variant="outline">{txn.categories?.name || '—'}</Badge>
+                        </TableCell>
+                        <TableCell className="text-muted-foreground max-w-[200px] truncate">
+                          {txn.description || '—'}
+                        </TableCell>
+                        <TableCell className="text-right font-medium">
+                          {formatCurrency(txn.amount)}
+                        </TableCell>
+                        <TableCell>
+                          <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                              <Button variant="ghost" size="icon-sm">
+                                <MoreHorizontalIcon />
+                                <span className="sr-only">{t.common.actions}</span>
+                              </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end">
+                              <DropdownMenuGroup>
+                                <DropdownMenuItem onClick={() => openEdit(txn)}>
+                                  <PencilIcon data-icon="inline-start" />
+                                  {t.common.edit}
+                                </DropdownMenuItem>
+                                <DropdownMenuSeparator />
+                                <DropdownMenuItem variant="destructive" onClick={() => openDelete(txn)}>
+                                  <TrashIcon data-icon="inline-start" />
+                                  {t.common.delete}
+                                </DropdownMenuItem>
+                              </DropdownMenuGroup>
+                            </DropdownMenuContent>
+                          </DropdownMenu>
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
+
+              {/* Mobile Card List - shown only on mobile */}
+              <div className="md:hidden flex flex-col gap-3">
+                {paginatedTransactions.map((txn) => (
+                  <div key={txn.id} className="rounded-lg border bg-card p-3 flex flex-col gap-2">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex flex-col gap-1 min-w-0">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          {txn.type === 'income' ? (
+                            <Badge variant="secondary" className="gap-1 text-emerald-700 dark:text-emerald-400 text-xs">
+                              <ArrowUpCircleIcon className="size-3" />
+                              {t.transactions.income}
+                            </Badge>
+                          ) : (
+                            <Badge variant="secondary" className="gap-1 text-red-700 dark:text-red-400 text-xs">
+                              <ArrowDownCircleIcon className="size-3" />
+                              {t.transactions.expense}
+                            </Badge>
+                          )}
+                          <Badge variant="outline" className="text-xs">{txn.categories?.name || '—'}</Badge>
+                        </div>
+                        {txn.description && (
+                          <p className="text-sm text-muted-foreground truncate">
+                            {txn.description}
+                          </p>
+                        )}
+                      </div>
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button variant="ghost" size="icon-sm" className="shrink-0">
+                            <MoreHorizontalIcon />
+                            <span className="sr-only">{t.common.actions}</span>
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                          <DropdownMenuGroup>
+                            <DropdownMenuItem onClick={() => openEdit(txn)}>
+                              <PencilIcon data-icon="inline-start" />
+                              {t.common.edit}
+                            </DropdownMenuItem>
+                            <DropdownMenuSeparator />
+                            <DropdownMenuItem variant="destructive" onClick={() => openDelete(txn)}>
+                              <TrashIcon data-icon="inline-start" />
+                              {t.common.delete}
+                            </DropdownMenuItem>
+                          </DropdownMenuGroup>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    </div>
+                    <div className="flex items-center justify-between text-sm">
+                      <span className="text-muted-foreground">
+                        {new Date(txn.date).toLocaleDateString(dateLocale, { day: 'numeric', month: 'short', year: 'numeric' })}
+                      </span>
+                      <span className={`font-semibold ${txn.type === 'income' ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'}`}>
+                        {txn.type === 'income' ? '+' : '-'}{formatCurrency(txn.amount)}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
               
               {/* Pagination Controls */}
               {totalPages > 1 && (
                 <div className="flex items-center justify-between mt-4">
-                  <span className="text-sm text-muted-foreground">
+                  <span className="text-xs sm:text-sm text-muted-foreground">
                     {t.common.pageOf.replace('{current}', currentPage).replace('{total}', totalPages)}
                   </span>
-                  <div className="flex items-center space-x-2">
+                  <div className="flex items-center gap-2">
                     <Button 
                       variant="outline" 
                       size="sm" 

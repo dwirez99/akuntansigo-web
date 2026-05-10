@@ -123,9 +123,16 @@
   }
   body {
     @apply bg-background text-foreground;
+    -webkit-tap-highlight-color: transparent;
   }
   html {
-    font-size: 17px;
+    font-size: 15px;
+    scroll-behavior: smooth;
     @apply font-sans;
+  }
+  @media (min-width: 640px) {
+    html {
+      font-size: 17px;
+    }
   }
 }

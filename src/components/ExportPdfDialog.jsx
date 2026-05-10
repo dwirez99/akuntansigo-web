@@ -112,7 +112,7 @@ export default function ExportPdfDialog({ open, onOpenChange, transactions }) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-4xl max-h-[90vh] overflow-y-auto">
+      <DialogContent className="sm:max-w-4xl max-h-[85vh] overflow-y-auto w-[calc(100vw-2rem)]">
         <DialogHeader>
           <DialogTitle>{t.export.pdfTitle}</DialogTitle>
           <DialogDescription>{t.export.pdfDescription}</DialogDescription>

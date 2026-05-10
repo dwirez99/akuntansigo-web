@@ -188,12 +188,12 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-4 sm:gap-6">
       <div>
-        <h1 className="font-heading text-3xl font-semibold tracking-tight">
+        <h1 className="font-heading text-2xl sm:text-3xl font-semibold tracking-tight">
           {t.dashboard.welcomeBack}
         </h1>
-        <p className="text-base text-muted-foreground">
+        <p className="text-sm sm:text-base text-muted-foreground truncate">
           {t.dashboard.signedInAs} {user?.email}
         </p>
       </div>
@@ -205,7 +205,7 @@ export default function Dashboard() {
           {t.transactions.emptyState}
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-2">
           {/* 1. Bar Chart: Income vs Expenses */}
           <Card className="col-span-1 lg:col-span-2">
             <CardHeader>
@@ -213,8 +213,8 @@ export default function Dashboard() {
               <CardDescription>{t.dashboard.incomeVsExpenseDesc}</CardDescription>
             </CardHeader>
             <CardContent>
-              <ChartContainer config={monthlyConfig} className="h-[300px] w-full">
-                <BarChart data={monthlyData} margin={{ top: 20, right: 20, bottom: 20, left: 20 }}>
+              <ChartContainer config={monthlyConfig} className="h-[220px] sm:h-[300px] w-full">
+                <BarChart data={monthlyData} margin={{ top: 10, right: 8, bottom: 10, left: 8 }}>
                   <CartesianGrid vertical={false} />
                   <XAxis
                     dataKey="label"
@@ -260,7 +260,7 @@ export default function Dashboard() {
                   {t.common.noData}
                 </div>
               ) : (
-                <ChartContainer config={categoryConfig} className="h-[250px] w-full max-w-[300px]">
+                <ChartContainer config={categoryConfig} className="h-[220px] sm:h-[250px] w-full max-w-[300px]">
                   <PieChart>
                     <ChartTooltip
                       cursor={false}
@@ -307,8 +307,8 @@ export default function Dashboard() {
               <CardDescription>{t.dashboard.balanceTrendDesc}</CardDescription>
             </CardHeader>
             <CardContent>
-              <ChartContainer config={balanceConfig} className="h-[250px] w-full">
-                <LineChart data={balanceData} margin={{ top: 20, right: 20, bottom: 20, left: 20 }}>
+              <ChartContainer config={balanceConfig} className="h-[220px] sm:h-[250px] w-full">
+                <LineChart data={balanceData} margin={{ top: 10, right: 8, bottom: 10, left: 8 }}>
                   <CartesianGrid vertical={false} />
                   <XAxis
                     dataKey="label"
