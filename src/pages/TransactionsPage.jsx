@@ -44,6 +44,7 @@ import {
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Input } from '@/components/ui/input'
+import ColorBadge from '@/components/ColorBadge'
 import {
   Select,
   SelectContent,
@@ -442,7 +443,7 @@ export default function TransactionsPage() {
                           )}
                         </TableCell>
                         <TableCell>
-                          <Badge variant="outline">{txn.categories?.name || '—'}</Badge>
+                          <ColorBadge color={txn.categories?.color}>{txn.categories?.name || '—'}</ColorBadge>
                         </TableCell>
                         <TableCell className="text-muted-foreground max-w-[200px] truncate">
                           {txn.description || '—'}
@@ -497,7 +498,7 @@ export default function TransactionsPage() {
                               {t.transactions.expense}
                             </Badge>
                           )}
-                          <Badge variant="outline" className="text-xs">{txn.categories?.name || '—'}</Badge>
+                          <ColorBadge color={txn.categories?.color} className="text-xs">{txn.categories?.name || '—'}</ColorBadge>
                         </div>
                         {txn.description && (
                           <p className="text-sm text-muted-foreground truncate">

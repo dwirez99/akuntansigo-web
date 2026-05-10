@@ -5,6 +5,7 @@ import { useLanguage } from '@/contexts/LanguageContext'
 import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
 import LanguageSwitcher from '@/components/LanguageSwitcher'
+import ThemeToggle from '@/components/ThemeToggle'
 import {
   LayoutDashboardIcon,
   TagIcon,
@@ -65,6 +66,7 @@ export default function DashboardLayout() {
               {user?.email}
             </span>
             <LanguageSwitcher />
+            <ThemeToggle />
             <Button variant="ghost" size="icon-sm" onClick={handleSignOut} title={t.common.signOut}>
               <LogOutIcon />
               <span className="sr-only">{t.common.signOut}</span>

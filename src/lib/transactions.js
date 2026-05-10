@@ -3,7 +3,7 @@ import { supabase } from '@/lib/supabase'
 export async function getTransactions() {
   const { data, error } = await supabase
     .from('transactions')
-    .select('*, categories(name)')
+    .select('*, categories(name, color)')
     .order('date', { ascending: false })
 
   if (error) throw error
@@ -15,7 +15,7 @@ export async function createTransaction({ category_id, type, date, amount, descr
   const { data, error } = await supabase
     .from('transactions')
     .insert({ category_id, type, date, amount, description, user_id: user.id })
-    .select('*, categories(name)')
+    .select('*, categories(name, color)')
     .single()
 
   if (error) throw error
@@ -27,7 +27,7 @@ export async function updateTransaction(id, { category_id, type, date, amount, d
     .from('transactions')
     .update({ category_id, type, date, amount, description })
     .eq('id', id)
-    .select('*, categories(name)')
+    .select('*, categories(name, color)')
     .single()
 
   if (error) throw error

@@ -34,8 +34,8 @@ import {
   DropdownMenuSeparator,
 } from '@/components/ui/dropdown-menu'
 import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/badge'
 import { Input } from '@/components/ui/input'
+import ColorBadge from '@/components/ColorBadge'
 import CategoryFormDialog from '@/components/CategoryFormDialog'
 import DeleteConfirmDialog from '@/components/DeleteConfirmDialog'
 import {
@@ -235,7 +235,7 @@ export default function CategoriesPage() {
                     {paginatedCategories.map((cat) => (
                       <TableRow key={cat.id}>
                         <TableCell>
-                          <Badge variant="secondary">{cat.name}</Badge>
+                          <ColorBadge color={cat.color}>{cat.name}</ColorBadge>
                         </TableCell>
                         <TableCell className="text-muted-foreground max-w-[260px] truncate">
                           {cat.description || '—'}
@@ -281,7 +281,7 @@ export default function CategoriesPage() {
                 {paginatedCategories.map((cat) => (
                   <div key={cat.id} className="rounded-lg border bg-card p-3 flex items-start justify-between gap-2">
                     <div className="flex flex-col gap-1 min-w-0">
-                      <Badge variant="secondary" className="w-fit">{cat.name}</Badge>
+                      <ColorBadge color={cat.color} className="w-fit">{cat.name}</ColorBadge>
                       {cat.description && (
                         <p className="text-sm text-muted-foreground line-clamp-2">
                           {cat.description}

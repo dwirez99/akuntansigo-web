@@ -86,6 +86,8 @@ const en = {
     loadError: 'Failed to load categories',
     searchPlaceholder: 'Search by name or description...',
     clearSearch: 'Clear search',
+    color: 'Color',
+    colorPlaceholder: 'Pick a color for this category',
   },
 
   // Transactions
@@ -145,6 +147,14 @@ const en = {
     label: 'Language',
     en: 'English',
     id: 'Bahasa Indonesia',
+  },
+
+  // Theme
+  theme: {
+    label: 'Theme',
+    light: 'Light',
+    dark: 'Dark',
+    system: 'System',
   },
 
   // Export

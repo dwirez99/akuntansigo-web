@@ -16,6 +16,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { LogInIcon } from 'lucide-react'
 import LanguageSwitcher from '@/components/LanguageSwitcher'
+import ThemeToggle from '@/components/ThemeToggle'
 
 export default function Login() {
   const [email, setEmail] = useState('')
@@ -79,7 +80,10 @@ export default function Login() {
             </Button>
           </CardFooter>
         </Card>
-        <LanguageSwitcher />
+        <div className="flex items-center gap-2">
+          <LanguageSwitcher />
+          <ThemeToggle />
+        </div>
       </div>
     </div>
   )

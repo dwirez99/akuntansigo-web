@@ -86,6 +86,8 @@ const id = {
     loadError: 'Gagal memuat kategori',
     searchPlaceholder: 'Cari berdasarkan nama atau deskripsi...',
     clearSearch: 'Hapus pencarian',
+    color: 'Warna',
+    colorPlaceholder: 'Pilih warna untuk kategori ini',
   },
 
   // Transaksi
@@ -145,6 +147,14 @@ const id = {
     label: 'Bahasa',
     en: 'English',
     id: 'Bahasa Indonesia',
+  },
+
+  // Tema
+  theme: {
+    label: 'Tema',
+    light: 'Terang',
+    dark: 'Gelap',
+    system: 'Sistem',
   },
 
   // Ekspor

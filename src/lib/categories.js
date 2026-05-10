@@ -10,11 +10,11 @@ export async function getCategories() {
   return data
 }
 
-export async function createCategory({ name, description }) {
+export async function createCategory({ name, description, color }) {
   const { data: { user } } = await supabase.auth.getUser()
   const { data, error } = await supabase
     .from('categories')
-    .insert({ name, description, user_id: user.id })
+    .insert({ name, description, color, user_id: user.id })
     .select()
     .single()
 
@@ -22,10 +22,10 @@ export async function createCategory({ name, description }) {
   return data
 }
 
-export async function updateCategory(id, { name, description }) {
+export async function updateCategory(id, { name, description, color }) {
   const { data, error } = await supabase
     .from('categories')
-    .update({ name, description })
+    .update({ name, description, color })
     .eq('id', id)
     .select()
     .single()
