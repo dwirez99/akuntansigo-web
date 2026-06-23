@@ -5,6 +5,7 @@ import DashboardLayout from './pages/DashboardLayout'
 import OverviewPage from './pages/Dashboard'
 import CategoriesPage from './pages/CategoriesPage'
 import TransactionsPage from './pages/TransactionsPage'
+import AiChatPage from './pages/AiChatPage'
 
 const ProtectedRoute = ({ children }) => {
   const { user } = useAuth()
@@ -31,6 +32,7 @@ function App() {
           <Route path="/dashboard" element={<OverviewPage />} />
           <Route path="/categories" element={<CategoriesPage />} />
           <Route path="/transactions" element={<TransactionsPage />} />
+          <Route path="/ai-chat" element={<AiChatPage />} />
         </Route>
         <Route path="/" element={<Navigate to={user ? "/dashboard" : "/login"} />} />
         <Route path="*" element={<Navigate to="/" />} />
