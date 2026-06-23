@@ -180,6 +180,30 @@ const id = {
     printedOn: 'Dicetak pada',
     page: 'Halaman',
   },
+
+  // AI Chat
+  aiChat: {
+    title: 'AkuntansiGo AI',
+    description: 'Catat transaksi dengan bahasa natural',
+    placeholder: 'Ketik transaksi... cth: Bayar listrik 200rb',
+    send: 'Kirim',
+    welcome: 'Halo! Ceritakan transaksi Anda. Contoh: "Beli makan siang 45 ribu" atau "Terima gaji 5 juta kemarin"',
+    detecting: 'Saya mendeteksi transaksi ini:',
+    type: 'TIPE',
+    amount: 'JUMLAH',
+    category: 'KATEGORI',
+    date: 'TANGGAL',
+    transactionDesc: 'DESKRIPSI',
+    confidence: '{percent}% yakin',
+    save: 'Simpan',
+    edit: 'Edit',
+    cancel: 'Batal',
+    success: 'Transaksi berhasil disimpan',
+    error: 'Terjadi kesalahan. Coba lagi.',
+    thinking: 'Menganalisis...',
+    noCategory: 'Kategori tidak ditemukan',
+    confirmSave: 'Simpan',
+  },
 }
 
 export default id

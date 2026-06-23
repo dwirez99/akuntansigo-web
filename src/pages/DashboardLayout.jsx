@@ -13,6 +13,7 @@ import {
   LogOutIcon,
   MenuIcon,
   XIcon,
+  BotIcon,
 } from 'lucide-react'
 
 export default function DashboardLayout() {
@@ -25,6 +26,7 @@ export default function DashboardLayout() {
     { to: '/dashboard', label: t.nav.overview, icon: LayoutDashboardIcon },
     { to: '/categories', label: t.nav.categories, icon: TagIcon },
     { to: '/transactions', label: t.nav.transactions, icon: ReceiptTextIcon },
+    { to: '/ai-chat', label: t.aiChat?.title || 'AI Chat', icon: BotIcon },
   ]
 
   const handleSignOut = async () => {

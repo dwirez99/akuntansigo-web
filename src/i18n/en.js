@@ -180,6 +180,30 @@ const en = {
     printedOn: 'Printed on',
     page: 'Page',
   },
+
+  // AI Chat
+  aiChat: {
+    title: 'AkuntansiGo AI',
+    description: 'Record transactions with natural language',
+    placeholder: 'Type a transaction... e.g., Paid electricity 200k',
+    send: 'Send',
+    welcome: 'Hello! Tell me about your transaction. For example: "Bought lunch for 45k" or "Received salary 5 million yesterday"',
+    detecting: 'I detected this transaction:',
+    type: 'TYPE',
+    amount: 'AMOUNT',
+    category: 'CATEGORY',
+    date: 'DATE',
+    transactionDesc: 'DESCRIPTION',
+    confidence: '{percent}% confident',
+    save: 'Save',
+    edit: 'Edit',
+    cancel: 'Cancel',
+    success: 'Transaction saved successfully',
+    error: 'An error occurred. Please try again.',
+    thinking: 'Analyzing...',
+    noCategory: 'Category not found',
+    confirmSave: 'Save',
+  },
 }
 
 export default en
